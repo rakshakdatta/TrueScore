@@ -1,0 +1,9 @@
+[
+  {
+    "id": "distinct-digits-probability",
+    "question": "A number is chosen uniformly at random from all five-digit positive integers whose digits are pairwise distinct. What is the probability that it is divisible by 5 and that the sum of its digits is divisible by 3? Leading zeroes are not allowed. Return only the probability as a reduced fraction a/b.",
+    "expected": "53/756",
+    "scorer": "exact",
+    "tags": ["combinatorics", "probability", "hard"]
+  }
+]

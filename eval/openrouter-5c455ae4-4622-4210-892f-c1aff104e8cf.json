@@ -1,0 +1,31 @@
+{
+  "run_id": "5c455ae4-4622-4210-892f-c1aff104e8cf",
+  "model": "google/gemma-4-26b-a4b-it:free",
+  "status": "completed",
+  "passed": 0,
+  "total": 1,
+  "errors": 1,
+  "results": [
+    {
+      "case_id": "distinct-digits-probability",
+      "expected": "53/756",
+      "reply": null,
+      "passed": null,
+      "error": "OpenRouter HTTP 429.",
+      "usage": {}
+    }
+  ],
+  "reference_verification": {
+    "total": 27216,
+    "qualifying": 1908,
+    "answer": "53/756",
+    "verification": "digit permutations and independent integer enumeration"
+  },
+  "quota": {
+    "used": 1,
+    "limit": 50,
+    "remaining": 49,
+    "scope": "local database; other apps may use the same account quota"
+  },
+  "measured_at": "2026-12-27T04:57:42.270640+00:00"
+}

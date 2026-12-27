@@ -1,0 +1,38 @@
+{
+  "runs": [
+    {
+      "id": "8d4eba65-d36f-4686-a5a3-d62172e34ba0",
+      "model": "fake:v1",
+      "passed": 17,
+      "total": 20,
+      "errors": 0
+    },
+    {
+      "id": "fc0a11f2-73fb-4667-8a9e-2c8dfdf3d063",
+      "model": "fake:v2",
+      "passed": 17,
+      "total": 20,
+      "errors": 0
+    },
+    {
+      "id": "0eaea757-dc27-42cd-9281-f99d51ccfb5c",
+      "model": "fake:v1",
+      "passed": 17,
+      "total": 20,
+      "errors": 0
+    }
+  ],
+  "comparison": {
+    "improved": 2,
+    "regressed": 2,
+    "still_failing": 1,
+    "still_passing": 15
+  },
+  "quota": {
+    "used": 0,
+    "limit": 50,
+    "remaining": 50,
+    "scope": "local database; other apps may use the same account quota"
+  },
+  "disclaimer": "Deterministic fixtures exercise the pipeline. These are not real model benchmarks."
+}

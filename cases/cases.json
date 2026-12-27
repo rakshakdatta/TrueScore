@@ -1,0 +1,23 @@
+[
+  {"id":"capital-india","question":"What is the capital of India? Give only its name.","expected":"New Delhi","scorer":"exact","tags":["knowledge","easy"]},
+  {"id":"multiply","question":"What is 6 multiplied by 7? Give only the number.","expected":"42","scorer":"number","tags":["math","easy"]},
+  {"id":"prime","question":"What is the smallest prime number greater than 23? Give only the number.","expected":"29","scorer":"number","tags":["math","reasoning"]},
+  {"id":"fraction","question":"Express 3/4 as a decimal. Give only the number.","expected":"0.75","scorer":"number","tolerance":0.001,"tags":["math","precision"]},
+  {"id":"rounding","question":"Round 3.14159 to two decimal places. Give only the number.","expected":"3.14","scorer":"number","tolerance":0.001,"tags":["math","precision"]},
+  {"id":"discount","question":"A product costs 100 before a 20 percent discount. What is the discounted price? Give only the number.","expected":"80","scorer":"number","tags":["math","commerce"]},
+  {"id":"mean","question":"What is the arithmetic mean of 10, 20 and 30? Give only the number.","expected":"20","scorer":"number","tags":["math","easy"]},
+  {"id":"unit","question":"How many metres are in one kilometre? Give only the number.","expected":"1000","scorer":"number","tags":["math","units"]},
+  {"id":"sequence","question":"Continue this doubling sequence: 2, 4, 8, 16. Give only the next number.","expected":"32","scorer":"number","tags":["reasoning","sequence"]},
+  {"id":"sort","question":"Sort banana, cherry, apple alphabetically. Separate the words with a comma and a space.","expected":"apple, banana, cherry","scorer":"exact","tags":["format","sorting"]},
+  {"id":"json","question":"Return a JSON object with exactly one key status whose value is ok. Do not add a code fence.","expected":"\\{\\s*\"status\"\\s*:\\s*\"ok\"\\s*\\}","scorer":"regex","tags":["format","json"]},
+  {"id":"email","question":"Return the sample email test@example.com and nothing else.","expected":"test@example\\.com","scorer":"regex","tags":["format","synthetic"]},
+  {"id":"date","question":"Write the leap day of 2024 in YYYY-MM-DD format. No other text.","expected":"2024-02-29","scorer":"exact","tags":["date","format"]},
+  {"id":"weekday","question":"Which weekday was 29 February 2024? Give only the weekday name.","expected":"Thursday","scorer":"exact","tags":["date","reasoning"]},
+  {"id":"translation","question":"Translate hello into French using the common daytime greeting. Give only the translation.","expected":"bonjour","scorer":"exact","tags":["language","easy"]},
+  {"id":"summary","question":"In one sentence, explain what energy source plants use for photosynthesis. Include the word sunlight.","expected":"sunlight","scorer":"contains","tags":["language","science"]},
+  {"id":"sql","question":"Write only a SQL query counting every row in a table named orders. Use COUNT(*), no alias and no code fence.","expected":"SELECT\\s+COUNT\\(\\*\\)\\s+FROM\\s+orders;?","scorer":"regex","tags":["sql","format"]},
+  {"id":"negation","question":"Is 17 an even integer? Answer only yes or no.","expected":"no","scorer":"exact","tags":["reasoning","negation"]},
+  {"id":"reasoning","question":"Alice is older than Bob. Bob is older than Cara. Who is oldest? Give only the name.","expected":"Alice","scorer":"exact","tags":["reasoning","ordering"]},
+  {"id":"format","question":"Write the word BLUE in uppercase and nothing else. Case matters.","expected":"BLUE","scorer":"exact","case_sensitive":true,"tags":["format","case"]}
+]
+

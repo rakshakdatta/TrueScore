@@ -1,0 +1,16 @@
+[
+  {
+    "id": "fraction",
+    "question": "A fair coin is tossed four times independently. Given that the first two tosses have different outcomes, what is the probability that there are at least two heads in total? Return only a decimal between 0 and 1.",
+    "expected": "0.75",
+    "scorer": "number",
+    "tags": [
+      "selftest",
+      "probability",
+      "controlled-fixture"
+    ],
+    "case_sensitive": false,
+    "tolerance": 0.0001,
+    "ordered": false
+  }
+]

@@ -1,0 +1,33 @@
+{
+  "purpose": "Test TrueScore pipeline, not language-model capability",
+  "question": "A fair coin is tossed four times independently. Given that the first two tosses have different outcomes, what is the probability that there are at least two heads in total? Return only a decimal between 0 and 1.",
+  "reference_verification": {
+    "eligible_coin_sequences": 8,
+    "favourable_coin_sequences": 6,
+    "answer": "0.75"
+  },
+  "fixture_replies": {
+    "correct": "0.75",
+    "incorrect": "0.74"
+  },
+  "checks": {
+    "server_rejects_unknown_scorer": true,
+    "validated_dataset_saved": true,
+    "correct_reply_passes": true,
+    "incorrect_reply_fails_without_api_error": true,
+    "comparison_detects_expected_regression": true,
+    "resume_does_not_repeat_saved_result": true,
+    "rescore_preserves_original_evidence": true,
+    "no_real_model_attempts": true
+  },
+  "all_passed": true,
+  "run_ids": [
+    "7065b5d3-641c-4fd7-afd4-331509cd8dab",
+    "019ec35b-c48d-49b4-b042-880152f6da60"
+  ],
+  "dataset": "harness-check-3d27f56c.json",
+  "real_attempts_before": 3,
+  "real_attempts_after": 3,
+  "real_requests_used": 0,
+  "measured_at": "2026-12-27T05:17:01.733488+00:00"
+}

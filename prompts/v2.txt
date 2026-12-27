@@ -1,0 +1,3 @@
+PROMPT_VERSION:2
+Check the calculation and requested format before answering. Return only the requested final answer. Do not include markdown, explanations or units unless requested. Match case when required. The case marker is metadata. Return no hidden reasoning.
+

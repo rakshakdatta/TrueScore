@@ -1,0 +1,38 @@
+{
+  "run_id": "dab8aa4f-f598-44ed-a9a2-82cafaf2a2db",
+  "model": "gemini:gemini-3.5-flash-lite",
+  "status": "completed",
+  "passed": 0,
+  "total": 1,
+  "errors": 0,
+  "results": [
+    {
+      "case_id": "distinct-digits-probability",
+      "expected": "53/756",
+      "reply": "11/324",
+      "passed": false,
+      "error": null,
+      "error_kind": null,
+      "usage": {
+        "total_tokens": 130,
+        "prompt_tokens": 124,
+        "completion_tokens": 6
+      }
+    }
+  ],
+  "reference_verification": {
+    "total": 27216,
+    "qualifying": 1908,
+    "answer": "53/756",
+    "verification": "digit permutations and independent integer enumeration"
+  },
+  "gemini_quota": {
+    "used": 2,
+    "limit": 20,
+    "remaining": 18,
+    "scope": "local Gemini safety cap in UTC, not Google's project quota; Google resets daily quota at midnight Pacific"
+  },
+  "measured_at": "2026-12-27T05:13:09.929979+00:00",
+  "approved_attempt_budget": 1,
+  "automatic_retries": 0
+}

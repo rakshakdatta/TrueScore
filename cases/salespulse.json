@@ -1,0 +1,5 @@
+[
+  {"id":"salespulse-row-count","question":"Write only SQL to count all rows in reporting.daily_sales. No markdown.","expected":"SELECT count(*) FROM reporting.daily_sales","scorer":"sql_result","tags":["salespulse","sql"]},
+  {"id":"salespulse-anomaly-count","question":"Write only SQL to count all rows in reporting.anomalies. No markdown.","expected":"SELECT count(*) FROM reporting.anomalies","scorer":"sql_result","tags":["salespulse","sql"]}
+]
+

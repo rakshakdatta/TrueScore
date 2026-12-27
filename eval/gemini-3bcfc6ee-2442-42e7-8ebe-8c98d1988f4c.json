@@ -1,0 +1,34 @@
+{
+  "run_id": "3bcfc6ee-2442-42e7-8ebe-8c98d1988f4c",
+  "model": "gemini:gemini-3.8-flash",
+  "status": "completed",
+  "passed": 0,
+  "total": 1,
+  "errors": 1,
+  "results": [
+    {
+      "case_id": "distinct-digits-probability",
+      "expected": "53/756",
+      "reply": null,
+      "passed": null,
+      "error": "Gemini HTTP 503. No automatic retry.",
+      "error_kind": "api",
+      "usage": {}
+    }
+  ],
+  "reference_verification": {
+    "total": 27216,
+    "qualifying": 1908,
+    "answer": "53/756",
+    "verification": "digit permutations and independent integer enumeration"
+  },
+  "gemini_quota": {
+    "used": 1,
+    "limit": 20,
+    "remaining": 19,
+    "scope": "local Gemini safety cap in UTC, not Google's project quota; Google resets daily quota at midnight Pacific"
+  },
+  "measured_at": "2026-12-27T05:08:27.921488+00:00",
+  "approved_attempt_budget": 1,
+  "automatic_retries": 0
+}
