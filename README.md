@@ -1,252 +1,152 @@
-# TrueScore
+<h1 align="center">TrueScore</h1>
 
-**A local LLM evaluation workbench for reproducible runs, reliable scoring and regression analysis.**
+<p align="center"><strong>Reproducible LLM evaluation. Clear comparisons. Evidence behind every score.</strong></p>
 
-TrueScore runs fixed test cases against a model or prompt, saves the replies, scores them and shows what changed between experiments. It is an evaluation harness, not a trained language model.
+<p align="center">
+  <img alt="Python 3.12" src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white">
+  <img alt="FastAPI" src="https://img.shields.io/badge/API-FastAPI-009688?logo=fastapi&logoColor=white">
+  <img alt="Streamlit" src="https://img.shields.io/badge/UI-Streamlit-FF4B4B?logo=streamlit&logoColor=white">
+  <img alt="PostgreSQL 17" src="https://img.shields.io/badge/PostgreSQL-17-4169E1?logo=postgresql&logoColor=white">
+</p>
 
-Built with **Python, PostgreSQL, FastAPI and Streamlit**. Development uses deterministic fake adapters; optional real experiments use OpenRouter free models or a confirmed Google Gemini Free Tier project. The application runs locally without hosting or deployment.
+<p align="center">
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#features">Features</a> ·
+  <a href="#architecture">Architecture</a> ·
+  <a href="#testing">Testing</a> ·
+  <a href="docs/TECHNICAL-GUIDE.md">Technical guide</a>
+</p>
+
+TrueScore is a local workbench for evaluating model responses and comparing prompt changes. Run a fixed dataset, inspect each answer, and see which cases improved or regressed—all with the original inputs and replies preserved.
+
+![TrueScore dashboard with experiment overview and saved runs](docs/screenshots/overview.jpg)
+
+*Actual local dashboard using synthetic test data.*
+
+## Why TrueScore?
+
+An overall score can stay the same while individual answers get worse. TrueScore keeps the evidence for each run and compares outcomes case by case, making those changes visible.
+
+The included controlled demo shows this directly:
+
+| Baseline | Candidate | Improved | Regressed |
+| --- | --- | --- | --- |
+| 17 / 20 | 17 / 20 | 2 cases | 2 cases |
+
+These are deterministic fixture results used to verify the evaluation pipeline, not measurements of real model quality.
+
+<details>
+<summary><strong>See the comparison screen</strong></summary>
+
+![TrueScore comparison showing improvements, regressions and unchanged outcomes](docs/screenshots/comparison.jpg)
+
+</details>
 
 ## Features
 
-- **Validated datasets:** a 20-case synthetic starter suite, JSON import, duplicate-ID rejection and scorer validation.
-- **Reproducible experiments:** frozen questions, expected answers, prompt text, settings and content hashes.
-- **Multiple adapters:** deterministic fixtures, OpenRouter `:free` models and direct Gemini through HTTPX.
-- **Deterministic scoring:** exact match, substring, full regex and numeric comparison with an absolute tolerance.
-- **Durable execution:** replies are saved before scoring; interrupted runs can resume without repeating saved results.
-- **Case-level comparisons:** improvements, regressions, unchanged outcomes, missing cases and changed references.
-- **Evidence inspection:** raw replies beside expected answers, error categories, token metadata and JSON exports.
-- **Repeated cases and rescoring:** investigate variation and create score revisions while preserving original evidence.
-- **Budget controls:** explicit real-call approval, bounded attempt counts, persistent local quotas and no paid-model fallback.
-- **Optional SQL scoring:** compare query results through SalesPulse's existing SQL guard and read-only database role.
-
-The dashboard includes Overview, New evaluation, Run explorer, Compare runs, Test cases and How it works.
-
-## Stack
-
-| Component | Technology |
+| Capability | What it provides |
 | --- | --- |
-| Language | Python 3.12 |
-| API | FastAPI and Uvicorn |
-| Dashboard | Streamlit |
-| Database | PostgreSQL 17 in Docker Compose |
-| Database access | Psycopg 3 |
-| Validation | Pydantic |
-| Model requests | HTTPX |
-| Configuration | python-dotenv |
-| Tests | pytest and HTTP mock transports |
+| **Dataset validation** | JSON import, duplicate-ID checks, scorer validation and a 20-case starter suite. |
+| **Flexible model adapters** | Deterministic fake replies, OpenRouter free models and direct Gemini Free Tier access. |
+| **Deterministic scoring** | Exact match, substring, full regex and numeric tolerance. |
+| **Reproducible runs** | Saved case versions, prompt text, settings, hashes and raw replies. |
+| **Recovery and rescoring** | Resume saved work and create score revisions without overwriting original evidence. |
+| **Regression analysis** | Compare cases, inspect replies side by side and repeat selected cases. |
+| **Explicit error handling** | Distinguish incorrect answers from API failures and scorer errors. |
+| **Local controls** | Approved real-call budgets, persistent attempt counts and JSON evidence exports. |
 
-## Architecture
+## Quick start
 
-```mermaid
-flowchart LR
-    Dashboard[Streamlit dashboard] --> API[Local FastAPI API]
-    API --> Runner[Evaluation runner]
-    CLI[Command-line interface] --> Runner
-    Runner --> Adapter[Fake / OpenRouter / Gemini adapter]
-    Runner --> Database[(PostgreSQL evidence)]
-    Runner --> Scorers[Deterministic scorers]
-    Database --> Comparison[Case-level comparison]
-    Comparison --> API
-```
-
-Each run stores its inputs before execution. The runner reserves an attempt, calls an adapter, commits the received reply and then scores it. A per-run PostgreSQL advisory lock prevents simultaneous execution of the same run; a shared lock serialises real-call budget reservations.
-
-The main tables are `cases`, `runs` and `results`. `run_cases` records trial membership, `call_attempts` records reservations and receipts, and `score_revisions` preserves additive rescoring history.
-
-## Getting started
-
-### Requirements
-
-- Python 3.12 with pip.
-- Git.
-- Docker Desktop running Linux containers.
-
-The supplied launcher has been tested on Windows PowerShell 5.1.
-
-### Install
+**Requirements:** Python 3.12, Git, and Docker Desktop running Linux containers. The launcher is tested on Windows PowerShell 5.1.
 
 ```powershell
 git clone https://github.com/rakshakdatta/TrueScore.git
 cd TrueScore
 powershell -ExecutionPolicy Bypass -File .\setup.ps1
-```
-
-Setup creates an isolated virtual environment, installs the declared dependencies, generates local database credentials, starts PostgreSQL, applies the additive schema and creates fixture demo runs. An existing `.env` and existing data are preserved. No model key is required for the fake workflow.
-
-### Start
-
-```powershell
 powershell -ExecutionPolicy Bypass -File .\start.ps1
 ```
 
-| Service | Local address |
+Open **[the dashboard](http://127.0.0.1:8502)**. Setup prepares the virtual environment, PostgreSQL schema and demo runs. **No API key is needed to try the fake-model workflow.**
+
+| Service | Address |
 | --- | --- |
-| Dashboard | [127.0.0.1:8502](http://127.0.0.1:8502) |
-| Interactive API docs | [127.0.0.1:8010/docs](http://127.0.0.1:8010/docs) |
+| Dashboard | `http://127.0.0.1:8502` |
+| API documentation | `http://127.0.0.1:8010/docs` |
 | PostgreSQL | `127.0.0.1:5434` |
 
-The launcher starts the database, API and dashboard. If a healthy instance is already running, it prints the existing links. A healthy API can also be reused when starting a missing dashboard. Unrecognised occupied ports are reported without stopping another process.
+For subsequent sessions, run `start.ps1`. It recognises a healthy existing instance. Ctrl+C stops processes started by that launcher; `docker compose stop` stops the database while preserving its volume.
 
-Ctrl+C stops processes started by that launcher; a reused API and PostgreSQL may remain running. `docker compose stop` stops this project's database without deleting its named volume. The `truescore` Compose project and ports are separate from SalesPulse.
+### Try your first comparison
 
-### Separate processes
+1. Open **Compare runs**.
+2. Choose **Baseline fixture** and **Candidate fixture**.
+3. Expand a changed case to inspect the expected answer and both replies.
+4. Use **New evaluation** for your own dataset or prompt comparison.
 
-Run these in separate terminals from the project root:
+## Architecture
 
-```powershell
-docker compose up -d --wait
+```mermaid
+flowchart LR
+    UI[Streamlit dashboard] --> API[FastAPI]
+    API --> Runner[Evaluation runner]
+    CLI[CLI] --> Runner
+    Runner --> Adapter[Model adapter]
+    Runner --> Scorers[Scoring rules]
+    Runner --> DB[(PostgreSQL)]
+    DB --> Compare[Run comparison]
+    Compare --> API
 ```
 
-```powershell
-.\.venv\Scripts\python.exe -m uvicorn harness.api:app --host 127.0.0.1 --port 8010
-```
+**Validate → snapshot → generate → persist → score → compare.**
 
-```powershell
-.\.venv\Scripts\python.exe -m streamlit run app/report.py --server.address 127.0.0.1 --server.port 8502
-```
+Pydantic validates inputs. The runner freezes the experiment configuration and saves each received reply before scoring. PostgreSQL transactions, uniqueness constraints and advisory locks coordinate execution and budgets. Comparisons use matching case snapshots, so an edited reference is identified as a changed test.
 
-## Using the workbench
+## Model configuration
 
-1. Open **New evaluation** and choose a fake adapter, prompt version and dataset.
-2. Start a run, then inspect its saved replies and scoring reasons in **Run explorer**.
-3. Compare a baseline and candidate in **Compare runs**.
-4. Repeat changed cases to investigate variation. A single changed answer is not evidence of statistical significance.
-5. Import reviewed synthetic or public cases through **Test cases**. Existing datasets are not overwritten.
+Keep credentials in the ignored `.env` file. [.env.example](.env.example) lists the settings.
 
-Expected references are part of the benchmark. Fixing a genuine dataset issue requires a new case version; do not change an old reference merely to improve a score.
-
-## CLI examples
-
-```powershell
-.\.venv\Scripts\python.exe -m harness.cli validate
-.\.venv\Scripts\python.exe -m harness.cli run --model fake:v1 --prompt v1
-.\.venv\Scripts\python.exe -m harness.cli run --model fake:v2 --prompt v1
-.\.venv\Scripts\python.exe -m harness.cli list
-.\.venv\Scripts\python.exe -m harness.cli run --stop-after 3
-.\.venv\Scripts\python.exe -m harness.cli resume RUN_ID
-.\.venv\Scripts\python.exe -m harness.cli compare BASELINE_ID CANDIDATE_ID
-.\.venv\Scripts\python.exe -m harness.cli repeat RUN_ID --case-id fraction --repeats 3
-.\.venv\Scripts\python.exe -m harness.cli rescore RUN_ID
-.\.venv\Scripts\python.exe -m harness.cli export RUN_ID
-```
-
-Replace uppercase IDs with values from `list`. Exports are written to the ignored `exports` directory. Fake runs make no external model requests.
-
-## Provider configuration and free usage
-
-All settings are documented in [.env.example](.env.example). Put actual credentials only in ignored `.env`; restart the local API after changing provider settings.
-
-### OpenRouter
-
-Set `OPENROUTER_API_KEY` privately. Only explicit `provider/model:free` IDs are accepted. There are no paid plugins or paid-model fallbacks. Each real run requires approval for its worst-case attempt count:
-
-`selected cases × trials per case × (1 + allowed 429 retries)`
-
-The dashboard displays that count. CLI real runs require `--allow-real` and an explicit `--call-budget`; real resumes need fresh approval. Only bounded HTTP 429 retries are automatic. Ambiguous network failures are not automatically resent.
-
-The combined local safety cap is at most 50 real attempts per UTC day, with at least 3.1 seconds between reservations. Failed attempts count. These local records do not include usage by other applications. Verify current provider quotas and availability in the [OpenRouter documentation](https://openrouter.ai/docs/api_reference/limits).
-
-### Direct Gemini
-
-Create a key in [Google AI Studio](https://aistudio.google.com/apikey) using a **Free Tier project with billing disabled**. Set `GEMINI_API_KEY` privately and set `GEMINI_FREE_TIER_CONFIRMED=true` only after confirming that project status. The app cannot determine billing status from the key or automatically guarantee free use on a billed project.
-
-The allowlist currently contains `gemini:gemini-3.8-flash` and `gemini:gemini-3.5-flash-lite`. Check [Google's pricing](https://aistudio.google.com/docs/pricing) before future use; model access and free-tier terms can change.
-
-Direct Gemini runs require `max_retries=0`, explicit approval and a bounded attempt budget. The default local Gemini safety cap is 20 attempts per UTC day, with at least 6.1 seconds between reservations. The combined local cap also applies. These settings are not a claim about Google's quotas, which are project-scoped and use a midnight-Pacific daily reset.
-
-The adapter uses the existing HTTPX dependency and the documented REST endpoint. Keys are sent in headers, not URLs. Only final text is retained from response parts. Gemini 3.8 ignores temperature controls under the current API, so that field is omitted; Flash-Lite receives the requested temperature.
-
-## Reliability and data integrity
-
-- Case snapshots and prompt hashes preserve what each experiment actually tested.
-- Replies are committed before scoring, allowing recovery after a scorer interruption.
-- Resume skips completed results and reuses saved replies.
-- If a process dies after reservation but before saving a reply, the provider may already have received the request. The harness records the ambiguous outcome instead of silently resending it; use an explicitly approved repeat run to try again.
-- API errors, scorer errors and wrong answers remain separate.
-- Comparisons mark changed references as changed cases rather than regressions.
-- Rescoring adds a revision without overwriting original scores or replies.
-
-The API binds to loopback and applies host/origin checks. It is a single-user local application, without hosted authentication. Keep private data out of prompts: free-tier providers may retain submitted content.
-
-## Measured verification
-
-### Harness checks
-
-| Check | Observed result |
+| Adapter | Configuration |
 | --- | --- |
-| Unit, database and API suite | **51 tests passed** |
-| Local API pipeline self-test | **8 checks passed** |
-| Compilation and dependency checks | Passed |
-| Fake-model demo | Both runs passed 17/20, with 2 improvements and 2 regressions |
+| **Fake** | Works immediately; no external model calls. |
+| **OpenRouter** | `OPENROUTER_API_KEY`; only explicit model IDs ending in `:free`. |
+| **Direct Gemini** | `GEMINI_API_KEY` and `GEMINI_FREE_TIER_CONFIRMED=true`, after confirming a Free Tier project with billing disabled. |
 
-The eight pipeline checks covered invalid scorer rejection, dataset persistence, correct-answer acceptance, wrong-answer rejection, regression detection, resume without a repeated attempt, additive rescoring and zero real model calls. See the saved [pipeline evidence](eval/harness-selftest-7065b5d3-641c-4fd7-afd4-331509cd8dab.json).
+Real runs require explicit approval and an attempt budget. Free access depends on provider eligibility, availability and quotas; the app does not enable billing or use paid-model fallbacks. Restart the API after changing provider configuration.
 
-Fixture outputs are deliberately authored to test the harness. Their pass rates are not real LLM quality measurements. The equal 17/20 totals demonstrate why aggregate scores alone can hide regressions; [demo evidence](eval/demo-results.json) preserves the counts.
+Provider setup, supported model IDs, quota controls and CLI examples are in the [technical guide](docs/TECHNICAL-GUIDE.md#provider-configuration-and-free-usage).
 
-### Real provider observations
-
-One synthetic probability question was used in these separately approved attempts. The reference was checked by two local enumerations: **1,908 / 27,216 = 53/756**.
-
-| Provider/model | Observation | Classification |
-| --- | --- | --- |
-| OpenRouter Gemma 4 26B A4B free | HTTP 429; no answer | API error |
-| Direct Gemini 3.8 Flash | HTTP 503; no answer | API error |
-| Direct Gemini 3.5 Flash-Lite | Returned `11/324`, expected `53/756` | Incorrect answer; zero API errors |
-
-These are individual observations, not a representative benchmark or a general model ranking. The original answers and scores were preserved. See the [Flash-Lite run evidence](eval/gemini-dab8aa4f-f598-44ed-a9a2-82cafaf2a2db.json).
-
-### Run checks yourself
+## Testing
 
 ```powershell
 .\.venv\Scripts\python.exe scripts/test_all.py
-.\.venv\Scripts\python.exe -m compileall -q src app scripts
-.\.venv\Scripts\python.exe -m pip check
-# With the local API running:
-.\.venv\Scripts\python.exe scripts/check_dashboard.py
 ```
 
-The test runner creates or reuses the separate `truescore_test` database. Tests use fixtures and HTTP mock transports, leaving the application database and real model quotas untouched. The dashboard checker renders the six workspace pages against the local API.
+**Last verified locally: 51 automated tests and 8 API pipeline checks passed.**
 
-## Optional SalesPulse SQL integration
+Coverage includes input validation, scoring edge cases, adapter contracts, secret redaction, budget enforcement, concurrent reservations, reply recovery, resume behaviour and case comparisons. The test suite uses a separate `truescore_test` database and mocked model responses.
 
-Set `SALESPULSE_PATH` to an existing SalesPulse checkout and `SALESPULSE_READONLY_URL` to its **salespulse_readonly** connection. The scorer reuses that project's virtual environment and SQL parser guard; no additional parser is installed in TrueScore.
+The additional pipeline check verified correct-answer acceptance, wrong-answer rejection, regression detection, persistence and additive rescoring through the local API with **zero real model calls**. [View its saved evidence](eval/harness-selftest-7065b5d3-641c-4fd7-afd4-331509cd8dab.json).
 
-Reference and generated queries must pass the existing guard. Execution uses the exact read-only role, a read-only transaction, a five-second timeout and a 200-row cap. Unordered comparison preserves duplicate counts; `ordered: true` also checks order.
-
-The scorer is implemented, but the live SalesPulse connection was not verified in this environment. Missing or invalid configuration is a scorer error. Query-result equality on one database snapshot is not proof of equivalence on every possible dataset.
-
-## Project layout
+## Project structure
 
 ```text
-src/harness/    Models, adapters, scorers, database, runner, comparison, API and CLI
-app/report.py   Streamlit workbench
-cases/          Synthetic datasets and optional SalesPulse cases
-prompts/        Versioned prompts
-sql/schema.sql Additive PostgreSQL schema
-tests/          Unit and isolated database/API tests
-scripts/        Setup, verification and integration helpers
-eval/           Saved measured fixture and provider evidence
-docs/           Official references
-setup.ps1       First-time setup
-start.ps1       Local process launcher
-.env.example    Configuration template without credentials
+src/harness/   Models, adapters, scoring, database, runner, API and CLI
+app/           Streamlit dashboard
+cases/         Synthetic evaluation datasets
+prompts/       Versioned prompts
+sql/           Database schema
+tests/         Unit, database and API tests
+scripts/       Setup and verification helpers
+eval/          Saved measurement evidence
+docs/          Screenshots, technical guide and references
 ```
 
-## Design decisions and limits
+## Scope
 
-- **PostgreSQL handles coordination:** transactions, uniqueness and advisory locks provide durable progress and budget reservations without Redis.
-- **Adapters share one interface:** `ask(prompt: str) -> str` separates model access from the runner and scorers.
-- **A successful request is not necessarily a correct answer:** the report distinguishes transport failures from scoring failures.
-- **No exactly-once network guarantee:** ambiguous requests are reported rather than silently repeated.
-- **Small datasets have limited scope:** 20 starter cases and one real challenge cannot establish broad capability or statistical significance.
-- **Scorers check rules:** exact/regex/number checks do not prove general correctness. Regex definitions are trusted benchmark inputs with basic restrictions.
-- **Pass-rate denominator is explicit:** the dashboard's pass/all-cases metric includes pending and error cases in its denominator.
-- **Background tasks are local-process jobs:** interrupted jobs need explicit resume; there is no distributed durable worker service.
-- **Future work:** broader reviewed datasets, repeated real-model comparisons, uncertainty estimates and an optional LLM judge calibrated against human marks. No judge-agreement results are claimed.
-- **Known warning:** the installed Starlette TestClient emits an HTTPX deprecation warning; the current tests pass without adding an unplanned client library.
+TrueScore is a single-user local application. It does not include hosted authentication or a distributed job service. Ambiguous interrupted requests are recorded rather than silently resent; exactly-once network execution is not guaranteed.
 
-For an interview, walk through one case from validation to snapshot, attempt reservation, reply persistence, scoring and comparison. Explain why preserving evidence and separating errors matters more than presenting a favourable aggregate score.
+The optional SalesPulse SQL scorer requires a separate read-only setup, and its live connection remains unverified. An LLM judge and broader repeated-model benchmarks are future work. Detailed limitations and the individual real-provider observations are preserved in the [technical guide](docs/TECHNICAL-GUIDE.md#real-provider-observations).
 
-Keep `.env`, `.local`, database backups and provider keys private. The checked-in schema, source, dependency declarations and synthetic evidence are sufficient to recreate the app; the local database volume is not part of the repository.
+---
 
-Official references are listed in [docs/SOURCES.md](docs/SOURCES.md). [PLAN.md](PLAN.md) preserves the original brief, while [PROGRESS.md](PROGRESS.md) records implementation and verification history.
+**Further reading:** [Technical guide](docs/TECHNICAL-GUIDE.md) · [Measurement evidence](eval/) · [Official references](docs/SOURCES.md)

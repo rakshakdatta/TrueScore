@@ -78,3 +78,6 @@ Clarified that TrueScore is an evaluation harness, not a trained LLM. Used a new
 ### GitHub README prepared
 User requested a GitHub-ready README and a single upload command, explicitly reserving all commit/push actions for themselves. Rewrote README around the final features, local setup, architecture, real measured results, fixture checks and limitations. Validated local links and scanned upload-candidate paths for common key/private-key patterns without displaying secrets. .env, .venv, .local and exports remain ignored. No files were staged, committed or pushed, and no remote repository was created. GitHub code publication is now user-authorized via a command they will run; application hosting/deployment remains out of scope.
 
+
+### README presentation refresh
+User requested a better GitHub README. Confirmed GitHub and local README hashes matched before editing. Replaced the long front page with a centered project header, stack badges, actual local dashboard screenshots, concise features, quick start, architecture and verification summary. Preserved the prior detailed content in docs/TECHNICAL-GUIDE.md and fixed its relative links. Captured overview and fixture comparison without starting runs or changing data. Validated all local links and anchors. No model calls, staging, commits or pushes were performed; publication remains for the user.
